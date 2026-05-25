@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Convenios - Sistema de Prácticas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="auth.js"></script>
+    <script>
+        if (typeof verificarAcceso === 'function') {
+            verificarAcceso(['Administrador', 'Tutor Académico']);
+        }
+    </script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div>
+                <h1>Gestión de Convenios Dinámicos</h1>
+                <p>Módulo de Convenios - Wilson Montesdeoca</p>
+            </div>
+            <button onclick="logout()" class="btn-logout">Cerrar Sesión</button>
+        </header>
+
+        <main class="main-content">
+            <section class="table-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                    <h2 style="margin: 0; border: none; padding: 0;">Convenios Activos (CRUD LocalStorage)</h2>
+                    <button id="btnAbrirModal" class="btn-submit" style="width: auto; margin-top: 0;">+ Nuevo Convenio</button>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Empresa</th>
+                                <th>Fecha Expiración</th>
+                                <th>Documentación</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="conveniosTableBody">
+                            <!-- Datos dinámicos -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Formulario -->
+    <div id="modalConvenio" class="modal hidden">
+        <div class="modal-content fade-in">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalTitle">Agregar Convenio</h2>
+            <form id="convenioForm" class="bitacora-form">
+                <input type="hidden" id="convenioId">
+                
+                <div class="form-group">
+                    <label for="empresaNombre">Nombre de la Empresa</label>
+                    <input type="text" id="empresaNombre" required placeholder="Ej: TechCorp S.A.">
+                </div>
+                
+                <div class="form-group">
+                    <label for="fechaExpiracion">Fecha de Expiración</label>
+                    <input type="date" id="fechaExpiracion" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="documentoAdjunto">Carga de Documentación (PDF/Word)</label>
+                    <input type="file" id="documentoAdjunto" accept=".pdf,.doc,.docx" style="padding: 7px;">
+                    <small id="docActual" class="suggestion-text"></small>
+                </div>
+                
+                <button type="submit" class="btn-submit">Guardar Convenio</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="convenios.js"></script>
+</body>
+</html>
