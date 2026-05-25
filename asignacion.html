@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asignación y DOM - Sistema de Prácticas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="auth.js"></script>
+    <script>
+        if (typeof verificarAcceso === 'function') {
+            verificarAcceso(['Administrador']);
+        }
+    </script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div>
+                <h1>Gestión de Asignaciones</h1>
+                <p>Módulo de Asignación y DOM - Admin: Luis Moreira</p>
+            </div>
+            <div class="header-actions">
+                <div class="notification-icon">
+                    <span class="icon">🔔 Notificaciones</span>
+                    <span id="notifCounter" class="badge">0</span>
+                </div>
+                <button onclick="logout()" class="btn-logout">Cerrar Sesión</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="form-section">
+                <h2>Procesar Solicitud de Práctica</h2>
+                <form id="asignacionForm" class="bitacora-form">
+                    <div class="form-group">
+                        <label for="estudianteSelect">Estudiante Solicitante</label>
+                        <select id="estudianteSelect" required>
+                            <option value="" disabled selected>Seleccione un estudiante</option>
+                            <option value="Matews Narvaez">Matews Narvaez - Ing. Sistemas</option>
+                            <option value="Maria Lopez">Maria Lopez - Ing. Industrial</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tipoEmpresa">Tipo de Empresa</label>
+                        <select id="tipoEmpresa" required>
+                            <option value="" disabled selected>Seleccione el tipo</option>
+                            <option value="publica">Empresa Pública</option>
+                            <option value="privada">Empresa Privada</option>
+                        </select>
+                    </div>
+
+                    <!-- Campos dinámicos ocultos por defecto -->
+                    <div id="camposPublica" class="form-group hidden fade-in">
+                        <label for="departamentoPublico">Departamento de Institución Pública</label>
+                        <input type="text" id="departamentoPublico" placeholder="Ej: Municipio, Ministerio...">
+                    </div>
+
+                    <div id="camposPrivada" class="form-group hidden fade-in">
+                        <label for="rucPrivada">RUC de Empresa Privada</label>
+                        <input type="text" id="rucPrivada" placeholder="Ingrese el RUC de 13 dígitos">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tutorAcademico">Asignar Tutor Académico (Sugerencia inteligente)</label>
+                        <select id="tutorAcademico" required>
+                            <option value="" disabled selected>Calculando cargas horarias...</option>
+                            <!-- Se llena dinámicamente -->
+                        </select>
+                        <small id="sugerenciaTutor" class="suggestion-text"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tutorExterno">Asignar Tutor Externo</label>
+                        <select id="tutorExterno" required>
+                            <option value="" disabled selected>Seleccione un tutor externo</option>
+                            <option value="Ing. Carlos Perez">Ing. Carlos Perez</option>
+                            <option value="Ing. Ana Torres">Ing. Ana Torres</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Aprobar Asignación</button>
+                </form>
+            </section>
+            
+            <section class="table-section">
+                <h2>Asignaciones Realizadas (CRUD Base)</h2>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Estudiante</th>
+                                <th>Empresa</th>
+                                <th>Tutor Académico</th>
+                                <th>Tutor Externo</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="asignacionesTableBody">
+                            <!-- Datos dinámicos -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="asignacion.js"></script>
+</body>
+</html>

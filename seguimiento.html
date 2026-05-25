@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguimiento de Actividades - Sistema de Prácticas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="auth.js"></script>
+    <script>
+        if (typeof verificarAcceso === 'function') {
+            verificarAcceso(['Estudiante']);
+        }
+    </script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div>
+                <h1>Bitácora de Seguimiento</h1>
+                <p>Módulo de Seguimiento & Eventos - Estudiante: Matews Narvaez</p>
+            </div>
+            <button onclick="logout()" class="btn-logout">Cerrar Sesión</button>
+        </header>
+
+        <main class="main-content">
+            <section class="form-section">
+                <h2>Registrar Nueva Actividad</h2>
+                <form id="bitacoraForm" class="bitacora-form">
+                    <div class="form-group">
+                        <label for="fecha">Fecha de la Actividad</label>
+                        <input type="date" id="fecha" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descripcion">Descripción de la Actividad</label>
+                        <textarea id="descripcion" rows="4" required placeholder="Ej: Desarrollo de la base de datos..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="horas">Horas Invertidas</label>
+                        <input type="number" id="horas" min="1" max="24" required placeholder="Ej: 4">
+                    </div>
+
+                    <button type="submit" class="btn-submit">Guardar Actividad</button>
+                </form>
+            </section>
+
+            <section class="summary-section">
+                <h2>Resumen de Horas (En vivo)</h2>
+                <div class="total-hours-card">
+                    <span class="hours-label">Total de Horas Acumuladas:</span>
+                    <span id="totalHorasDisplay" class="hours-value">0</span>
+                </div>
+            </section>
+            
+            <section class="table-section">
+                <h2>Actividades Registradas (CRUD Base)</h2>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Descripción</th>
+                                <th>Horas</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="actividadesTableBody">
+                            <!-- Las actividades se agregarán dinámicamente aquí -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="actions-container">
+                    <button type="button" id="btnGenerarJSON" class="btn-secondary">Generar Reporte JSON</button>
+                </div>
+                <pre id="jsonOutput" class="json-output hidden"></pre>
+            </section>
+        </main>
+    </div>
+
+    <script src="seguimiento.js"></script>
+</body>
+</html>

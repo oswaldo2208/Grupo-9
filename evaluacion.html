@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación y Cierre - Sistema de Prácticas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="auth.js"></script>
+    <script>
+        if (typeof verificarAcceso === 'function') {
+            verificarAcceso(['Tutor Externo', 'Tutor Académico', 'Administrador']);
+        }
+    </script>
+</head>
+<body>
+    <div id="no-print" class="dashboard-container">
+        <header class="dashboard-header">
+            <div>
+                <h1>Evaluación y Cierre</h1>
+                <p>Módulo de Evaluación - Joel Pazmiño</p>
+            </div>
+            <button onclick="logout()" class="btn-logout">Cerrar Sesión</button>
+        </header>
+
+        <main class="main-content evaluacion-container" id="evaluacionMain">
+            <section class="form-section" style="background: transparent; box-shadow: none;">
+                <h2>Rúbrica de Evaluación del Estudiante</h2>
+                <div class="form-group">
+                    <label>Seleccione el Estudiante a Evaluar</label>
+                    <select id="evalEstudiante" required>
+                        <option value="Matews Narvaez">Matews Narvaez - Ing. Sistemas</option>
+                        <option value="Maria Lopez">Maria Lopez - Ing. Industrial</option>
+                    </select>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Criterio de Evaluación</th>
+                                <th>Puntaje Asignado (0 - 10)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Responsabilidad y Puntualidad</td>
+                                <td><input type="number" class="puntaje-input form-control" min="0" max="10" value="0"></td>
+                            </tr>
+                            <tr>
+                                <td>Calidad del Trabajo Técnico</td>
+                                <td><input type="number" class="puntaje-input form-control" min="0" max="10" value="0"></td>
+                            </tr>
+                            <tr>
+                                <td>Trabajo en Equipo y Comunicación</td>
+                                <td><input type="number" class="puntaje-input form-control" min="0" max="10" value="0"></td>
+                            </tr>
+                            <tr>
+                                <td>Iniciativa y Resolución de Problemas</td>
+                                <td><input type="number" class="puntaje-input form-control" min="0" max="10" value="0"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="total-hours-card" style="margin-top: 20px;">
+                    <span class="hours-label">Promedio Final Calculado:</span>
+                    <span id="promedioDisplay" class="hours-value">0.00</span>
+                </div>
+
+                <div class="actions-container" style="display: flex; gap: 15px; justify-content: flex-end; margin-top: 25px;">
+                    <button id="btnCerrarProceso" class="btn-submit" style="width: auto; background-color: var(--warning-color); margin: 0;">Cerrar Proceso</button>
+                    <button id="btnDescargarCertificado" class="btn-secondary" disabled style="margin: 0;">Descargar Certificado</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Vista de Certificado para Impresión (Oculta por defecto) -->
+    <div id="certificadoView" class="certificado-container hidden">
+        <div class="certificado-border">
+            <h1 class="certificado-title">CERTIFICADO DE PRÁCTICAS</h1>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Se certifica por medio de la presente que el estudiante:</p>
+            <h2 id="certNombre" class="certificado-name">Nombre Estudiante</h2>
+            <p style="font-size: 1.2rem; margin-top: 20px;">Ha concluido satisfactoriamente sus prácticas profesionales, obteniendo una calificación final de:</p>
+            <h3 id="certNota" class="certificado-score">10.00 / 10.00</h3>
+            <p class="certificado-status" id="certEstado">APROBADO</p>
+            
+            <div class="certificado-firmas">
+                <div align="center">
+                    <br><br>
+                    <div class="firma-line">Tutor Externo</div>
+                </div>
+                <div align="center">
+                    <br><br>
+                    <div class="firma-line">Tutor Académico</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="evaluacion.js"></script>
+</body>
+</html>
